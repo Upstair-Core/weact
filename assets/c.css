@@ -259,11 +259,16 @@
   .c-dog small{padding:2px 6px; font-size:11px}
   .c-cards{padding-top:64px}
   .c-rail{display:none}
-  /* 집 on a phone: WE (columns 10–19, rows 2–8) across the top, squares 1/11 of the width, then the words */
-  .c-fin{--tw:calc(100vw / 11); height:auto; min-height:0; padding:calc(var(--tw) * 7.6 + 56px) 0 64px}
+  /* 집 on a phone: WE (columns 10–19, rows 2–8) centred across the top, then the words. A square is 1/--cols of the
+     width: 11 until 2026-12-03 ('모바일에서 칸이 더 촘촘하게, WE 색 들어간게 조금 더 작게'), so WE filled 91 % of the screen.
+     Denser than 14, the wall (22 columns, WE centred) stops short of the right edge, so its grey picture and grid run on
+     four columns past it (the picture repeating from its first columns); no square lights there */
+  .c-fin{--cols:15; --tw:calc(100vw / var(--cols)); height:auto; min-height:0; padding:calc(var(--tw) * 7.6 + 56px) 0 64px}
   .c-wall{left:calc(50vw - var(--tw) * 15); top:calc(var(--tw) * -1.4); width:calc(var(--tw) * 22); translate:none}
-  .c-wall .lines{background:linear-gradient(90deg, var(--mist) 1px, transparent 1px) 0 0/calc(100% / 22) 100%,
-    linear-gradient(180deg, var(--mist) 1px, transparent 1px) 0 0/100% calc(100% / 12)}
+  .c-wall .base,.c-wall .lines{right:calc(var(--tw) * -4)}
+  .c-wall .base{background-size:calc(var(--tw) * 22) 100%; background-repeat:repeat-x}
+  .c-wall .lines{background:linear-gradient(90deg, var(--mist) 1px, transparent 1px) 0 0/var(--tw) 100%,
+    linear-gradient(180deg, var(--mist) 1px, transparent 1px) 0 0/100% var(--tw)}
   .c-fin .veil{background:linear-gradient(180deg, rgba(238,243,244,0) calc(var(--tw) * 7.4), rgba(238,243,244,.94) calc(var(--tw) * 8.6), var(--mist) calc(var(--tw) * 9.6))}
   .c-fin .wrap{height:auto; display:block}
   .c-fin .tx{width:auto; padding-top:0}
