@@ -212,6 +212,17 @@
 .c-rail a:hover{color:var(--mint)} .c-rail.day a:hover{color:var(--key)}
 .c-rail .cam{position:absolute; right:2px; top:0; width:9px; height:9px; border-radius:50%; background:var(--mint); translate:0 -50%; box-shadow:0 0 0 4px rgba(128,208,199,.25); transition:top .2s linear}
 .c-rail.day .cam{background:var(--key); box-shadow:0 0 0 4px rgba(11,110,120,.18)}
+/* 2026-12-03 ('1440 화면에서도 표시를 조금 작게'): where the margin beside the column is narrow (under 1680 px; only 72 px
+   from 1440 to 1584) the rail is about 70 % the size — 11 px words, shorter ticks and gaps, a 7 px dot on the line, a
+   shorter line — so what shows is about 38 px wide instead of 48 and it can stand further from the content */
+@media (min-width:1024px) and (max-width:1679px){
+  .c-rail{right:max(10px, calc(var(--rx) / 2 - 26px)); height:min(40vh, 320px); width:48px}
+  .c-rail .line,.c-rail .fill{right:4px}
+  .c-rail a{gap:6px; font-size:11px; letter-spacing:.04em}
+  .c-rail a::after{width:9px}
+  .c-rail .cam{right:1px; width:7px; height:7px; box-shadow:0 0 0 3px rgba(128,208,199,.25)}
+  .c-rail.day .cam{box-shadow:0 0 0 3px rgba(11,110,120,.18)}
+}
 
 @media (max-width:1023px){
   .c-hero .in{padding-bottom:64px}
