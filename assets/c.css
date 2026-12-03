@@ -196,7 +196,10 @@
 .c-fin .desc{color:rgba(6,46,51,.78)}
 
 /* ---- the 현장 › 집 rail, upright at the right edge of the column ---- */
-.c-rail{position:fixed; z-index:28; right:max(10px, calc(var(--rx) - 62px)); top:50%; height:min(46vh, 380px); width:60px; translate:0 -50%; color:#fff; transition:opacity .4s, color .4s}
+/* 2026-12-03 ('오른쪽 인디케이터 조금 더 오른편으로, 컨텐츠랑 너무 가까워 보여'): it used to hang on the column's edge (labels 15 px
+   from the content however wide the screen); now what shows — the labels to the line, about 41 px, starting 6 px into
+   the 60 px box — sits in the middle of the margin beside the column, at least 10 px from the screen's edge */
+.c-rail{position:fixed; z-index:28; right:max(10px, calc(var(--rx) / 2 - 27px)); top:50%; height:min(46vh, 380px); width:60px; translate:0 -50%; color:#fff; transition:opacity .4s, color .4s}
 .c-rail.day{color:var(--teal-900)}
 .c-rail.off{opacity:0; pointer-events:none}
 .c-rail .line,.c-rail .fill{position:absolute; right:6px; top:0; width:1px; height:100%; background:currentColor; opacity:.3}
