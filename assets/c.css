@@ -1,0 +1,268 @@
+/* C안 home (index-c.html, confirmed 2026-11-26): a film at the top, the numbers under it, 현장 and 구조 over the 3D take,
+   then split photo sections, cards, 입양 and 집 (A's WE wall), lighter towards 집 (night → day). Rail on the right.
+   The 1440 px column on wide screens is site.css's (html[data-v="c"]). */
+.chome{--ink-c:#031b1f; --mint:#80d0c7}
+.chome .rule{display:block; width:calc(var(--u)*120); height:2px; background:var(--mint); margin:0 0 calc(var(--u)*20)}
+.chome .kick{margin:0 0 10px; font:700 max(12px, calc(var(--u)*12.5))/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--mint)}
+.chome h2{margin:0; font:300 max(30px, calc(var(--u)*50))/1.5 var(--display); letter-spacing:-.03em; color:var(--mint); text-wrap:balance}
+.chome h2 b{font-weight:800}
+.chome .lede{margin:calc(var(--u)*18) 0 0; font:700 max(18px, calc(var(--u)*22))/1.45 var(--display); letter-spacing:-.02em; color:#fff}
+.chome .desc{margin:calc(var(--u)*12) 0 0; max-width:34em; font-size:max(15px, calc(var(--u)*16)); line-height:1.65; color:rgba(255,255,255,.8)}
+.chome .btns{margin-top:calc(var(--u)*28)}
+.chome .btn.ghost{background:none; border-color:rgba(255,255,255,.5); color:#fff}
+.chome .btn.ghost:hover{border-color:#fff}
+.chome video.bg,.chome .stick video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.chome .shade{position:absolute; inset:0; pointer-events:none}
+
+/* ---- 1 · the film at the top: the line and two buttons, nothing else ---- */
+.c-hero{position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; background:var(--ink-c); color:#fff}
+.c-hero .shade{background:linear-gradient(0deg, rgba(3,27,31,.94) 0%, rgba(3,27,31,.72) 30%, rgba(3,27,31,.3) 58%, rgba(3,27,31,.08) 80%), linear-gradient(180deg, rgba(3,27,31,.6) 0%, rgba(3,27,31,0) 22%)}
+.c-hero .in{position:relative; padding-bottom:calc(var(--u)*96); width:100%}
+.c-hero h1{margin:0; font:300 max(34px, calc(var(--u)*62))/1.5 var(--display); letter-spacing:-.035em}
+.c-hero h1 b{font-weight:800; color:var(--mint)}
+.c-hero h1 br.mo{display:none}
+.c-hero .btns{margin-top:calc(var(--u)*34)}
+
+/* ---- 2 · the band of numbers right under it ---- */
+.c-band{background:var(--ink-c); color:#fff; padding:calc(var(--u)*56) 0 calc(var(--u)*64)}
+.c-band .wrap{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:calc(var(--u)*56)}
+.c-band div div{padding-top:calc(var(--u)*26); border-top:2px solid var(--mint); text-align:center}
+.c-band b{display:block; font:800 max(44px, calc(var(--u)*72))/1 var(--display); letter-spacing:-.04em; color:var(--mint); font-variant-numeric:tabular-nums}
+.c-band span{display:block; margin-top:calc(var(--u)*12); font:700 max(14px, calc(var(--u)*16))/1.4 var(--display); color:rgba(255,255,255,.86)}
+
+/* ---- 3 · 현장 and 구조: the take stays (sticky) while the two blocks of words scroll over it in the page's own flow.
+   Nothing changes by itself and nothing jumps: each block only fades with its distance from the middle (c.js --o). ---- */
+.c-pin{position:relative; background:var(--ink-c)}
+.c-pin .stick{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:var(--ink-c)}
+.c-pin .shade{background:linear-gradient(90deg, rgba(3,27,31,.9) 0%, rgba(3,27,31,.66) 30%, rgba(3,27,31,.12) 56%, rgba(3,27,31,0) 70%), linear-gradient(180deg, rgba(3,27,31,.6) 0%, rgba(3,27,31,0) 20%),
+  linear-gradient(0deg, rgba(3,27,31,.92) 0%, rgba(3,27,31,0) 18%)}
+.c-pin .steps{position:relative; z-index:1; margin-top:-100vh; margin-top:-100svh}
+.c-pin .step{display:flex; align-items:center; min-height:100vh; min-height:100svh}
+.c-pin .step .in{width:min(calc(var(--u)*600), 86vw); opacity:var(--o, 1); will-change:opacity}
+.c-pin h2{font-size:max(30px, calc(var(--u)*44)); line-height:1.5; color:#fff; text-wrap:initial}
+.c-pin h2 b{color:var(--mint)}
+.c-pin .desc{margin-top:calc(var(--u)*18); max-width:30em}
+
+/* ---- 4 · split sections: 구조 소식 and 치료와 임시보호 (a pair, the picture swapping sides), then 입양 ---- */
+.c-split{position:relative; padding:calc(var(--u)*120) 0; color:#fff}
+.c-split .grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:calc(var(--u)*72); align-items:center}
+.c-split .grid.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.c-split .grid.rev figure{order:2}
+.c-split figure{margin:0; aspect-ratio:4/3; overflow:hidden; background:var(--teal-800)}
+.c-split figure img{width:100%; height:100%; object-fit:cover}
+#c-news{padding-bottom:calc(var(--u)*64); background:linear-gradient(180deg, #042429 0%, #052a2f 100%)}
+#c-care{padding-top:calc(var(--u)*64); background:linear-gradient(180deg, #052a2f 0%, #073338 100%)}
+.c-news{list-style:none; margin:calc(var(--u)*26) 0 0; padding:0; border-top:1px solid rgba(255,255,255,.18)}
+.c-news a{display:grid; grid-template-columns:calc(var(--u)*60) minmax(0,1fr) auto; align-items:center; gap:calc(var(--u)*18);
+  padding:calc(var(--u)*12) 0; border-bottom:1px solid rgba(255,255,255,.18); color:#fff; text-decoration:none}
+.c-news img{width:100%; aspect-ratio:1; object-fit:cover; min-width:44px; filter:saturate(.85); transition:filter .3s}
+.c-news span{font:700 max(15px, calc(var(--u)*16))/1.45 var(--display); letter-spacing:-.01em; transition:color .16s}
+.c-news small{font-size:max(12.5px, calc(var(--u)*13)); color:rgba(255,255,255,.6); font-variant-numeric:tabular-nums; white-space:nowrap}
+.c-news a:hover span,.c-news a:focus-visible span{color:var(--mint)}
+.c-news a:hover img{filter:none}
+
+/* ---- 5 · film and photo cards ---- */
+/* 현장의 기록 closes the 현장 · 구조 group: straight under the take, on the same night */
+.c-cards{padding:calc(var(--u)*96) 0 calc(var(--u)*130); color:#fff; background:linear-gradient(180deg, #031b1f 0%, #042429 100%)}
+.c-ways{padding:calc(var(--u)*110) 0 calc(var(--u)*72); color:#fff; background:linear-gradient(180deg, #073338 0%, #0b3d43 100%)}
+
+/* ---- night → day: a long band of its own between the ways and 입양 (2026-11-26: '그라데이션 영역을 넓게, 자연스럽게, grain').
+   The stops come from tools/c_dawn.py: worked out in OKLab, where equal steps look equal (blending in sRGB passes through
+   a dull green and the eye sees a line), lightness eased so neither end shows. Same day, 5th note ('C 네모처럼 살짝
+   파랑빛으로 빠지면서 오묘하게, 아주 미묘하게 푸른 컬러 섞인채로 화이트로'): the teal clears through the C tile's aqua
+   (#80d0c7) into a faint ice blue before the mist; a soft aqua light and a fainter blue one lie over it (each wholly
+   inside the band, so no light meets an edge), and a fine still grain, one speck per screen pixel, over it all. ---- */
+.c-dawn{position:relative; height:clamp(320px, 72vh, 780px); overflow:hidden;
+  background:linear-gradient(180deg, #0b3d43 0%, #0c3d43 4.167%, #0d3f45 8.333%, #104248 12.5%, #14474c 16.67%, #194d52 20.83%, #205459 25%, #285d61 29.17%, #31676b 33.33%, #3b7375 37.5%, #457f81 41.67%, #508d8d 45.83%, #5c9b99 50%, #69a9a5 54.17%, #77b6b2 58.33%, #87c3bf 62.5%, #96cecc 66.67%, #a6d8d9 70.83%, #b6e0e3 75%, #c6e7ec 79.17%, #d3ecf3 83.33%, #ddf0f7 87.5%, #e4f2f7 91.67%, #eaf3f6 95.83%, #eef3f4 100%)}
+.c-dawn .aq,.c-dawn .bl{position:absolute; translate:-50% 0; pointer-events:none}
+.c-dawn .aq{left:58%; top:34%; width:150%; height:52%;
+  background:radial-gradient(closest-side, rgba(128,208,199,.20), rgba(128,208,199,.08) 55%, rgba(128,208,199,0))}
+.c-dawn .bl{left:24%; top:52%; width:110%; height:40%;
+  background:radial-gradient(closest-side, rgba(188,214,240,.22), rgba(188,214,240,.08) 55%, rgba(188,214,240,0))}
+.c-dawn::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:url(grain-dawn@2x.png) 0 0 / 160px 160px repeat;
+  background-image:-webkit-image-set(url(grain-dawn@1x.png) 1x, url(grain-dawn@2x.png) 2x, url(grain-dawn@3x.png) 3x);
+  background-image:image-set(url(grain-dawn@1x.png) 1x, url(grain-dawn@2x.png) 2x, url(grain-dawn@3x.png) 3x);
+  mix-blend-mode:overlay; opacity:.45;
+  -webkit-mask:linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent); mask:linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent)}
+.c-head{max-width:calc(var(--u)*720); margin:0 auto calc(var(--u)*56); text-align:center}
+.c-head .rule{margin:0 auto calc(var(--u)*20)}
+.c-head p{margin:calc(var(--u)*16) auto 0; max-width:36em; font-size:max(15px, calc(var(--u)*16.5)); line-height:1.65; color:rgba(255,255,255,.82); text-wrap:balance}
+.c-head p > span{display:block; text-wrap:balance}   /* one sentence a line, each balanced on its own (a <br> stops balance) */
+.vcards{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:calc(var(--u)*22); margin:0; padding:0; list-style:none}
+.vcard,.pcard{position:relative; display:block; aspect-ratio:3/4; overflow:hidden; background:#0a3f45; color:#fff; text-decoration:none}
+.vcard video,.pcard img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease)}
+.vcard:hover video,.pcard:hover img{transform:scale(1.04)}
+.vcard .shade,.pcard .shade{background:linear-gradient(0deg, rgba(3,27,31,.94) 0%, rgba(3,27,31,.6) 26%, rgba(3,27,31,0) 52%)}
+.vcard .cap,.pcard .cap{position:absolute; left:calc(var(--u)*26); right:calc(var(--u)*26); bottom:calc(var(--u)*24)}
+.cap b{display:block; font:800 max(22px, calc(var(--u)*28))/1.2 var(--display); letter-spacing:-.025em}
+.cap small{display:block; margin-top:8px; font-size:14px; line-height:1.6; color:rgba(255,255,255,.82)}
+.cap .more{display:flex; align-items:center; gap:10px; margin-top:calc(var(--u)*16); padding-top:calc(var(--u)*14); border-top:1px solid rgba(255,255,255,.28); font:700 14px/1 var(--display)}
+.cap .more::before{content:""; width:28px; height:28px; border-radius:50%; background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4.5 12 8l-3.5 3.5' fill='none' stroke='%23031b1f' stroke-width='1.6'/%3E%3C/svg%3E") center/14px no-repeat}
+/* ---- 입양 (day: the dawn band above has turned the night): two levels — the story (the same split as 구조 소식 and 치료) and, under it across the
+   column, the dogs waiting now. The page body is t-night, so every colour here is written out, not taken from the
+   night tokens (--ln-2 there is a light hairline: on this ground the second button had no edge at all). ---- */
+.c-split.light{padding:calc(var(--u)*72) 0 calc(var(--u)*130); color:#062e33; background:linear-gradient(180deg, #eef3f4 0%, #f3f6f5 100%)}
+.c-split.light h2,.c-split.light .kick{color:var(--key)}
+.c-split.light .rule{background:var(--key)}
+.c-split.light .lede{color:#062e33} .c-split.light .desc{color:rgba(6,46,51,.74)}
+.chome .light .btn:not(.pri),.c-fin .btn:not(.pri){background:transparent; border:1px solid rgba(6,46,51,.32); color:#062e33}
+.chome .light .btn:not(.pri):hover,.c-fin .btn:not(.pri):hover{border-color:#062e33; background:rgba(6,46,51,.04)}
+.c-wait{margin-top:calc(var(--u)*96)}
+.c-wait header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:calc(var(--u)*28); border-top:1px solid rgba(6,46,51,.16)}
+.c-wait h3{margin:0; font:700 max(19px, calc(var(--u)*22))/1.3 var(--display); letter-spacing:-.02em; color:#062e33}
+.c-wait h3 span{white-space:nowrap}   /* the count never stands alone on a line */
+.c-wait h3 b{margin-left:.3em; font-weight:800; color:var(--key); font-variant-numeric:tabular-nums}
+.c-wait .btn.line{flex:none; gap:12px; white-space:nowrap}
+.c-wait .btn.line i{width:14px; height:14px; background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+/* 2026-12-01: twenty in a strip that slides (c.js) — five to a screen here, four on a tablet, pages of 2 × 2 on a phone.
+   Each card is a snap point; the arrows and the dots move a whole screen. The HTML holds the phone's pages (ul.pg); wider
+   screens set them aside (display:contents) so the cards stand in one row. Under it the arrows and a dot per screen,
+   then 전체 보기 (moved down from the header: '전체보기 버튼은 슬라이드 아래에') */
+.c-wait .track{--g:calc(var(--u)*20); --per:5; display:grid; grid-auto-flow:column; gap:var(--g);
+  grid-auto-columns:calc((100% - (var(--per) - 1) * var(--g)) / var(--per));
+  margin-top:calc(var(--u)*28); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none}
+.c-wait .track::-webkit-scrollbar{display:none}
+.c-wait .track:focus-visible{outline:2px solid var(--key); outline-offset:6px}
+.c-wait .pg{display:contents}
+.c-wait li{list-style:none; scroll-snap-align:start}
+.c-wait .ctrl{display:flex; align-items:center; justify-content:center; gap:calc(var(--u)*16); margin-top:calc(var(--u)*36)}
+.c-wait .ctrl > button{flex:none; display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid rgba(6,46,51,.28);
+  background:transparent; color:#062e33; cursor:pointer; transition:border-color .16s, opacity .16s}
+.c-wait .ctrl > button::before{content:""; width:16px; height:16px; background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.c-wait .ctrl .prev::before{rotate:180deg}
+.c-wait .ctrl > button:hover:not(:disabled){border-color:#062e33}
+.c-wait .ctrl > button:disabled{opacity:.3; cursor:default}
+.c-wait .dots{display:flex; align-items:center}
+.c-wait .dots button{position:relative; width:22px; height:32px; padding:0; border:0; background:none; cursor:pointer; transition:width .35s var(--ease)}
+.c-wait .dots button::before{content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; translate:-50% -50%; border-radius:4px;
+  background:rgba(6,46,51,.22); transition:width .35s var(--ease), background-color .35s}
+.c-wait .dots button[aria-current="true"]{width:38px}
+.c-wait .dots button[aria-current="true"]::before{width:26px; background:var(--key)}
+.c-wait .more{display:flex; justify-content:center; margin-top:calc(var(--u)*28)}
+.c-dog{display:block; color:#062e33; text-decoration:none}
+.c-dog .pic{display:block; aspect-ratio:1; overflow:hidden; background:#dbe8e7}
+.c-dog .pic img{width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease)}
+.c-dog:hover .pic img,.c-dog:focus-visible .pic img{transform:scale(1.04)}
+.c-dog .row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:calc(var(--u)*14)}
+.c-dog b{font:800 max(17px, calc(var(--u)*18))/1.25 var(--display); letter-spacing:-.02em; transition:color .16s}
+.c-dog:hover b{color:var(--key)}
+.c-dog small{flex:none; padding:3px 8px; border:1px solid rgba(11,110,120,.35); font:700 12px/1.2 var(--display); color:var(--key)}
+.c-dog .mt{display:block; margin-top:6px; font-size:max(14px, calc(var(--u)*14)); color:rgba(6,46,51,.64); font-variant-numeric:tabular-nums}
+
+/* ---- 6 · 집: A's wall. 22×12 squares, one rescued child each, cover the section; the grey picture is one layer (the film's
+   atlas), each child a square that lights over it (opacity only), and WE (33 squares) settles into act teal. ---- */
+.c-fin{position:relative; height:100vh; height:100svh; min-height:600px; overflow:hidden; background:var(--mist); color:var(--teal-900)}
+.c-wall{position:absolute; z-index:0; left:50%; top:50%; width:max(100vw, calc(max(100svh, 600px) * 22 / 12)); aspect-ratio:22/12; translate:-50% -50%}
+.c-wall .base,.c-wall ul,.c-wall .lines,.c-wall .glow{position:absolute; inset:0}
+.c-wall .base{background:0 0/100% 100% no-repeat; filter:grayscale(1); opacity:.2; transition:opacity 1.2s var(--ease)}
+.c-wall ul{display:grid; grid-template-columns:repeat(22, minmax(0,1fr)); grid-template-rows:repeat(12, minmax(0,1fr)); margin:0; padding:0; list-style:none}
+.c-wall li{position:relative; opacity:0; transition:opacity .9s var(--ease);
+  background:no-repeat calc(var(--x) * 100% / 21) calc(var(--y) * 100% / 11) / 2200% 1200%}
+.c-wall.near .base,.c-wall.near li{background-image:url(../media/film/wall.webp?v=1)}   /* fetched once the section is near */
+.c-wall li.on{opacity:.92}
+.c-wall li.w.on{opacity:1}
+/* WE settles into act teal: a grey copy of the picture (::before) times the teal (::after). Each is its own box, so the
+   grey filter does not reach the teal (on the square itself it greyed both) */
+.c-wall li.w::before,.c-wall li.w::after{content:""; position:absolute; inset:0; opacity:0; transition:opacity 1.2s var(--ease)}
+.c-wall.near li.w::before{background:inherit; background-image:url(../media/film/wall.webp?v=1); filter:grayscale(1) brightness(1.12) contrast(1.05)}
+.c-wall li.w::after{background:var(--key); mix-blend-mode:multiply}
+.c-wall.formed .base{opacity:.09}
+.c-wall.formed li.w::before,.c-wall.formed li.w::after{opacity:1}
+.c-wall .lines{background:linear-gradient(90deg, var(--mist) 2px, transparent 2px) 0 0/calc(100% / 22) 100%,
+  linear-gradient(180deg, var(--mist) 2px, transparent 2px) 0 0/100% calc(100% / 12)}
+.c-wall .glow{opacity:0; transition:opacity 1.6s var(--ease); background:radial-gradient(40% 56% at 69% 46%, rgba(233,180,124,.2), rgba(233,180,124,0) 72%)}
+.c-wall.formed .glow{opacity:1}
+/* the morning mist from the left under the words, measured from the column, not the screen's edge */
+.c-fin .veil{position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(90deg, rgba(246,248,247,.95) 0, rgba(238,243,244,.9) calc(var(--lx) + var(--u)*380), rgba(219,232,231,.55) calc(var(--lx) + var(--u)*470), rgba(219,232,231,0) calc(var(--lx) + var(--u)*560)),
+    linear-gradient(180deg, rgba(246,248,247,.75) 0%, rgba(246,248,247,0) 16%)}
+.c-fin .wrap{position:relative; z-index:2; height:100%; display:flex; align-items:center}
+.c-fin .tx{width:max(320px, calc(var(--u)*440)); padding-top:calc(var(--u)*40)}
+.c-fin .rule{background:var(--key)}
+.c-fin .kick{color:var(--key)}
+.c-fin h2{font-weight:800; font-size:max(30px, calc(var(--u)*46)); line-height:1.5; color:var(--teal-900)}
+.c-fin h2 .we{font-weight:900; color:var(--key)}
+.c-fin .desc{color:rgba(6,46,51,.78)}
+
+/* ---- the 현장 › 집 rail, upright at the right edge of the column ---- */
+.c-rail{position:fixed; z-index:28; right:max(10px, calc(var(--rx) - 62px)); top:50%; height:min(46vh, 380px); width:60px; translate:0 -50%; color:#fff; transition:opacity .4s, color .4s}
+.c-rail.day{color:var(--teal-900)}
+.c-rail.off{opacity:0; pointer-events:none}
+.c-rail .line,.c-rail .fill{position:absolute; right:6px; top:0; width:1px; height:100%; background:currentColor; opacity:.3}
+.c-rail .fill{opacity:.9; height:0; background:var(--mint)}
+.c-rail.day .fill{background:var(--key)}
+.c-rail ol{list-style:none; margin:0; padding:0}
+.c-rail li{position:absolute; right:0; translate:0 -50%}
+.c-rail a{display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; font:600 12px/1 var(--display); letter-spacing:.06em}
+.c-rail a::after{content:""; width:13px; height:1px; background:currentColor; opacity:.6}
+.c-rail a:hover{color:var(--mint)} .c-rail.day a:hover{color:var(--key)}
+.c-rail .cam{position:absolute; right:2px; top:0; width:9px; height:9px; border-radius:50%; background:var(--mint); translate:0 -50%; box-shadow:0 0 0 4px rgba(128,208,199,.25); transition:top .2s linear}
+.c-rail.day .cam{background:var(--key); box-shadow:0 0 0 4px rgba(11,110,120,.18)}
+
+@media (max-width:1023px){
+  .c-hero .in{padding-bottom:64px}
+  .c-hero h1{font-size:34px}
+  .c-hero h1 br.mo{display:inline}
+  .c-hero h1 br.pc{display:none}
+  html[lang="en"] .c-hero h1{text-wrap:balance}
+  .c-hero .btns{margin-top:26px}
+  .chome h2{font-size:30px}
+  .c-band b{font-size:46px}
+  .c-band .wrap{grid-template-columns:1fr; gap:26px}
+  .c-pin .shade{background:linear-gradient(0deg, rgba(3,27,31,.92) 0%, rgba(3,27,31,.55) 50%, rgba(3,27,31,.2) 100%)}
+  .c-pin .step{align-items:flex-end; padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 72px)}
+  .c-pin .step .in{width:auto}
+  .c-pin h2{font-size:25px; letter-spacing:-.035em}
+  .c-split{padding:72px 0}
+  #c-news{padding-bottom:64px} #c-care{padding-top:64px}   /* 2026-12-01: '구조 소식과 치료 사이 여백 늘려주세요' (was 40 + 40) */
+  .c-split .grid,.c-split .grid.rev{grid-template-columns:1fr; gap:28px}
+  .c-split .grid.rev figure{order:0}
+  /* card rows scroll sideways. Snapping is measured from the 16 px padding (scroll-padding), so the first card keeps the
+     column's left edge instead of snapping flush to the screen; a 4 px tail (+ the gap) keeps the last card off the right */
+  .vcards{display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:16px;
+    margin:0 -16px; padding:0 0 0 16px; scrollbar-width:none}
+  .vcards::-webkit-scrollbar{display:none}
+  .vcards::after{content:""; flex:0 0 4px}
+  .vcards li{flex:0 0 78%; scroll-snap-align:start}
+  .c-split.light{padding:48px 0 72px}
+  .c-dawn{height:clamp(260px, 56svh, 520px)}
+  .c-wait{margin-top:56px}
+  .c-wait header{padding-top:22px}
+  .c-wait h3{font-size:18px}
+  .c-wait .track{--per:4; --g:12px; margin-top:22px}
+  .c-wait .ctrl{margin-top:24px}
+  .c-wait .more{margin-top:20px}
+  .c-dog small{padding:2px 6px; font-size:11px}
+  .c-cards{padding-top:64px}
+  .c-rail{display:none}
+  /* 집 on a phone: WE (columns 10–19, rows 2–8) across the top, squares 1/11 of the width, then the words */
+  .c-fin{--tw:calc(100vw / 11); height:auto; min-height:0; padding:calc(var(--tw) * 7.6 + 56px) 0 64px}
+  .c-wall{left:calc(50vw - var(--tw) * 15); top:calc(var(--tw) * -1.4); width:calc(var(--tw) * 22); translate:none}
+  .c-wall .lines{background:linear-gradient(90deg, var(--mist) 1px, transparent 1px) 0 0/calc(100% / 22) 100%,
+    linear-gradient(180deg, var(--mist) 1px, transparent 1px) 0 0/100% calc(100% / 12)}
+  .c-fin .veil{background:linear-gradient(180deg, rgba(238,243,244,0) calc(var(--tw) * 7.4), rgba(238,243,244,.94) calc(var(--tw) * 8.6), var(--mist) calc(var(--tw) * 9.6))}
+  .c-fin .wrap{height:auto; display:block}
+  .c-fin .tx{width:auto; padding-top:0}
+  .c-fin h2{font-size:30px}
+}
+@media (prefers-reduced-motion: reduce){
+  .c-wall li,.c-wall .base,.c-wall li.w::after,.c-wall .glow,.c-wait .dots button,.c-wait .dots button::before{transition:none}
+}
+@media (max-width:767px){
+  /* 2026-12-01 ('모바일 일정 크기 이하에서는 버튼 전체 넓이, 가운데 정렬'): every row of buttons on the home stacks at full width,
+     the words centred; in 집 정기후원 · 일시후원 share a row and 다른 방법 goes under them at full width */
+  .chome .btns{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+  .chome .btns .btn,.c-wait .more .btn{justify-content:center; width:100%; text-align:center}
+  .c-fin .btns{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .c-fin .btns .btn:not(.pri){grid-column:1 / -1}
+  /* the waiting dogs in pages of four (2 × 2), a page a screen wide: the strip runs to the screen's edges and each page
+     brings its own 16 px sides, so a page snaps flush with the column and no padding has to count in the scroll width */
+  .c-wait .track{display:flex; gap:0; margin:22px -16px 0}
+  .c-wait .pg{display:grid; flex:0 0 100%; box-sizing:border-box; grid-template-columns:repeat(2, minmax(0,1fr)); align-content:start; gap:24px 12px;
+    margin:0; padding:0 16px; scroll-snap-align:start; scroll-snap-stop:always}
+  .c-wait li{scroll-snap-align:none}
+}
