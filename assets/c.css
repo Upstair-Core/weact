@@ -108,8 +108,15 @@
 .c-split.light .lede{color:#062e33} .c-split.light .desc{color:rgba(6,46,51,.74)}
 .chome .light .btn:not(.pri),.c-fin .btn:not(.pri){background:transparent; border:1px solid rgba(6,46,51,.32); color:#062e33}
 .chome .light .btn:not(.pri):hover,.c-fin .btn:not(.pri):hover{border-color:#062e33; background:rgba(6,46,51,.04)}
-.c-wait{margin-top:calc(var(--u)*96)}
-.c-wait header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:calc(var(--u)*28); border-top:1px solid rgba(6,46,51,.16)}
+/* 2026-12-03 ('전체보기 버튼 타이틀 오른편으로'): 전체 보기 stands right after the title from a tablet up, under the arrows on a
+   phone (the 12-01 note: '모바일은 전체보기 버튼도 아래에'). One order in the HTML (title, strip, arrows, 전체 보기); this
+   grid places it. The header steps aside (display:contents) so the title is a cell of its own */
+.c-wait{display:grid; grid-template-columns:auto auto minmax(0,1fr); grid-template-areas:"h more ." "track track track" "ctrl ctrl ctrl";
+  align-items:center; column-gap:calc(var(--u)*28); margin-top:calc(var(--u)*96); padding-top:calc(var(--u)*28); border-top:1px solid rgba(6,46,51,.16)}
+.c-wait header{display:contents}
+.c-wait h3{grid-area:h}
+.c-wait .track{grid-area:track}
+.c-wait .ctrl{grid-area:ctrl}
 .c-wait h3{margin:0; font:700 max(19px, calc(var(--u)*22))/1.3 var(--display); letter-spacing:-.02em; color:#062e33}
 .c-wait h3 span{white-space:nowrap}   /* the count never stands alone on a line */
 .c-wait h3 b{margin-left:.3em; font-weight:800; color:var(--key); font-variant-numeric:tabular-nums}
@@ -142,7 +149,7 @@
   background:rgba(6,46,51,.22); transition:width .35s var(--ease), background-color .35s}
 .c-wait .dots button[aria-current="true"]{width:38px}
 .c-wait .dots button[aria-current="true"]::before{width:26px; background:var(--key)}
-.c-wait .more{display:flex; justify-content:center; margin-top:calc(var(--u)*28)}
+.c-wait .more{grid-area:more; display:flex}
 .c-dog{display:block; color:#062e33; text-decoration:none}
 .c-dog .pic{display:block; aspect-ratio:1; overflow:hidden; background:#dbe8e7}
 .c-dog .pic img{width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease)}
@@ -231,11 +238,10 @@
   .c-split.light{padding:48px 0 72px}
   .c-dawn{height:clamp(260px, 56svh, 520px)}
   .c-wait{margin-top:56px}
-  .c-wait header{padding-top:22px}
+  .c-wait{padding-top:22px}
   .c-wait h3{font-size:18px}
   .c-wait .track{--per:4; --g:12px; margin-top:22px}
   .c-wait .ctrl{margin-top:24px}
-  .c-wait .more{margin-top:20px}
   .c-dog small{padding:2px 6px; font-size:11px}
   .c-cards{padding-top:64px}
   .c-rail{display:none}
@@ -257,6 +263,8 @@
      the words centred; in 집 정기후원 · 일시후원 share a row and 다른 방법 goes under them at full width */
   .chome .btns{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
   .chome .btns .btn,.c-wait .more .btn{justify-content:center; width:100%; text-align:center}
+  .c-wait{grid-template-columns:minmax(0,1fr); grid-template-areas:"h" "track" "ctrl" "more"}
+  .c-wait .more{margin-top:20px}
   .c-fin .btns{grid-template-columns:repeat(2, minmax(0,1fr))}
   .c-fin .btns .btn:not(.pri){grid-column:1 / -1}
   /* the waiting dogs in pages of four (2 × 2), a page a screen wide: the strip runs to the screen's edges and each page
