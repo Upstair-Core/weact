@@ -139,12 +139,12 @@
 .acct span:not(.tn){display:block; margin-top:4px; font-size:13px; color:var(--fg-2)}
 .acct .btn{margin:0}
 .acct .tn{white-space:nowrap}
-.rows .row{display:grid; grid-template-columns:minmax(0,1fr) 16px; align-items:center; gap:12px; padding:16px calc(var(--u)*22); text-decoration:none; color:inherit}
+.rows .row{display:grid; grid-template-columns:minmax(0,1fr) 24px; align-items:center; gap:12px; padding:16px calc(var(--u)*22); text-decoration:none; color:inherit}
 .rows .row + .row{border-top:1px solid var(--ln)}
 .rows .row b{display:block; font:700 max(15.5px, calc(var(--u)*16))/1.4 var(--display); letter-spacing:-.015em}
 .rows .row small{display:block; margin-top:2px; font-size:13px; line-height:1.5; color:var(--fg-2)}
-.rows .row i{font-style:normal; font-size:20px; line-height:1; color:var(--fg-3)}
-.rows .row:hover b{color:var(--key)} .rows .row:hover i{color:var(--key)}
+.rows .row i{flex:none; width:16px; height:16px; border-radius:0; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; justify-self:end; transition:translate .2s var(--ease)}   /* 12-10 r2: the one arrow, no circle */
+.rows .row:hover b{color:var(--key)} .rows .row:hover i{translate:3px 0}
 
 /* ================= 소식: a magazine ================= */
 .news.sec{padding-top:calc(var(--u)*20)}
@@ -290,4 +290,192 @@
   .dlb{grid-template-columns:minmax(0,1fr); gap:28px}
   .dlb-side{position:static}
   .life div{grid-template-columns:1fr; gap:4px}
+}
+
+/* ================= 12-10 피드백 (1210_위액트 사이트 피드백) ================= */
+.sh .n:empty,.sh .c:empty{display:none}
+/* 입양 · 필터 (slide 4 · 6): the lists stay the big underlined tabs; the filters sit under them in a quiet panel — a name
+   search, then one labelled row per filter of small options that wrap (a phone sees every option at once). A picked
+   option is outlined in key with a tick, not filled, so it never reads as a tab or a button */
+.filters{display:flex; flex-wrap:wrap; align-items:center; gap:12px calc(var(--u)*40);
+  margin-top:calc(var(--u)*18); padding:calc(var(--u)*14) calc(var(--u)*18); background:var(--mist); border:1px solid var(--ln)}
+.ffind{display:flex; align-items:center; gap:8px; height:38px; padding:0 12px; background:#fff; border:1px solid var(--ln-2); color:var(--fg-3)}
+.ffind:focus-within{border-color:var(--key); color:var(--key)}
+.ffind svg{width:16px; height:16px; flex:none}
+.ffind input{flex:1; min-width:0; height:100%; border:0; border-radius:0; outline:0; background:none; font:500 14.5px/1 var(--sans); color:var(--fg); -webkit-appearance:none; appearance:none}
+.ffind input::placeholder{color:var(--fg-3)}
+.fgrp{display:flex; align-items:center; gap:12px}
+.ffind{flex:0 1 calc(var(--u)*300)}
+.ftools{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:calc(var(--u)*14)}
+/* 정렬 (r2): apart from the filters — quiet text toggles at the right, the chosen one in key with a dot */
+.sortbar{display:flex; justify-content:flex-end; align-items:center; gap:4px}
+.sortbar .sl{margin-right:6px; font:700 12.5px/1 var(--display); color:var(--fg-3)}
+.srt{display:inline-flex; align-items:center; gap:6px; padding:6px 8px; border:0; background:none; font:500 13.5px/1.2 var(--display); color:var(--fg-2); cursor:pointer}
+.srt + .srt{border-left:1px solid var(--ln-2); padding-left:12px}
+.srt:hover{color:var(--fg)}
+.srt[aria-pressed="true"]{color:var(--key); font-weight:800}
+.srt[aria-pressed="true"]::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor}
+.fl{flex:none; font:800 12.5px/1 var(--display); letter-spacing:.02em; color:var(--fg)}
+.fo{display:flex; flex-wrap:wrap; gap:4px}
+.chip.opt{display:inline-flex; align-items:center; gap:5px; padding:6px 10px 5px; border:1px solid transparent; background:none; font-size:13.5px; color:var(--fg-2); letter-spacing:0}
+.chip.opt:hover{border-color:var(--ln-2); color:var(--fg)}
+.chip.opt[aria-pressed="true"]{background:#fff; border-color:var(--key); color:var(--key); font-weight:800}
+.chip.opt[aria-pressed="true"]::before{content:""; width:9px; height:5px; margin-top:-3px; border:solid currentColor; border-width:0 0 1.6px 1.6px; rotate:-45deg}
+#dogs .pintro{margin-top:calc(var(--u)*14)}
+/* 입양 절차 (slide 5, r2 주인 검토): no numbers; three large blocks side by side — 입양 신청서 · 입양 관련 질문 · 입양 관련
+   정보 — each with a big title, a key bar on top, the last on deep teal. A phone stacks them in the same order */
+.ptri{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:calc(var(--u)*20); align-items:stretch}
+.pblk{display:flex; flex-direction:column; padding:calc(var(--u)*36) calc(var(--u)*32) calc(var(--u)*32); background:#fff; border:1px solid var(--ln); border-top:4px solid var(--key)}
+.pblk h3{margin:0 0 calc(var(--u)*16); font:800 max(24px, calc(var(--u)*30))/1.25 var(--display); letter-spacing:-.035em; color:var(--fg)}
+.pblk .pl{margin:0; font:600 max(16px, calc(var(--u)*17))/1.6 var(--display); color:var(--fg); text-wrap:pretty}
+.pblk .ps{margin:calc(var(--u)*12) 0 0; font-size:max(14.5px, calc(var(--u)*15)); line-height:1.65; color:var(--fg-2); text-wrap:pretty}
+.pblk .pb{display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:calc(var(--u)*28)}
+.pblk .pb .btn{justify-content:center; text-align:center}
+.pblk .pgo{margin:calc(var(--u)*14) 0 calc(var(--u)*22)}
+.golink{display:inline-flex; align-items:center; gap:8px; font:700 15px/1.3 var(--display); color:var(--key); text-decoration:none}
+.golink::after{content:""; flex:none; width:16px; height:16px; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; transition:translate .2s var(--ease)}
+.golink:hover::after{translate:3px 0}
+.pblk .faq summary{padding:calc(var(--u)*13) 0}
+.pblk .faq summary .q{font:600 max(14.5px, calc(var(--u)*15))/1.5 var(--display)}
+.pblk .faq .a{padding:0 0 14px; font-size:14px}
+.pblk.dark{background:var(--teal-900); border-color:var(--teal-900); border-top-color:#80d0c7; color:#fff}
+.pblk.dark h3,.pblk.dark .pl{color:#fff}
+.pblk.dark dl{margin:calc(var(--u)*28) 0 0}
+.pblk.dark dl > div{padding:calc(var(--u)*14) 0; border-top:1px solid rgba(255,255,255,.16)}
+.pblk.dark dt{font:700 12.5px/1.3 var(--display); letter-spacing:.04em; color:#80d0c7}
+.pblk.dark dd{margin:6px 0 0; font:700 max(16px, calc(var(--u)*17))/1.45 var(--display)}
+.pblk.dark dd a{color:#fff; text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(255,255,255,.4)}
+@media (max-width:1023px){
+  /* slide 6: more air between 입양 and the numbers; the four lists as a 2 × 2 grid, nothing to swipe */
+  .ptitle:has(.tally){gap:36px}
+  #dogs .bar{position:static}
+  #dogs .tabs{display:grid; grid-template-columns:1fr 1fr; gap:0; overflow:visible; border-bottom:0}
+  #dogs .tabs [role="tab"]{padding:12px 10px 11px; border:1px solid var(--ln); margin:0 -1px -1px 0; text-align:left; font-size:14px}
+  #dogs .tabs [aria-selected="true"]{background:var(--key); border-color:var(--key); color:#fff}
+  #dogs .tabs [aria-selected="true"] .c{color:rgba(255,255,255,.8)}
+  .filters{flex-direction:column; align-items:stretch; gap:10px; padding:12px}
+  .ftools{flex-direction:column; align-items:stretch; gap:8px; margin-top:10px}
+  .ffind{flex:none}
+  .sortbar{justify-content:flex-start}
+  .fgrp{align-items:flex-start}
+  .fgrp{gap:8px}
+  .fl{width:40px; padding-top:6px; font-size:12px; line-height:1.3}
+  .ptri{grid-template-columns:1fr; gap:14px}
+  .pblk{padding:26px 22px 24px}
+  .pblk h3{font-size:24px}
+  .fo{gap:2px}
+  .chip.opt{padding:7px 6px 6px; font-size:13px}
+}
+/* 참여 (slide 7; r2 주인 검토 'PC에서도 오른쪽에 떠 있지 말고 모바일처럼 아래에'): photo | words, then the card of facts and
+   buttons across the column under them, never following the scroll. The facts stand side by side, the buttons at the end */
+.actg{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-areas:"ph tx" "card card"; gap:calc(var(--u)*28) calc(var(--u)*40); align-items:start}
+.actg .ap{grid-area:ph; margin:0}
+.actg .ap img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover}
+.actg .prose{grid-area:tx; max-width:none}
+.acard{grid-area:card; display:grid; grid-template-columns:minmax(0,1fr) calc(var(--u)*260); gap:calc(var(--u)*32); align-items:center; padding:calc(var(--u)*26) calc(var(--u)*30); background:#fff; border:1px solid var(--ln); border-top:3px solid var(--key)}
+.acard dl{display:grid; grid-template-columns:repeat(auto-fit, minmax(calc(var(--u)*180), 1fr)); gap:calc(var(--u)*16) calc(var(--u)*28); margin:0}
+.acard dl > div{padding:0 0 0 calc(var(--u)*16); border-left:1px solid var(--ln)}
+.acard dt{font:800 12.5px/1.3 var(--display); letter-spacing:.04em; color:var(--key)}
+.acard dd{margin:6px 0 0; font:600 max(15px, calc(var(--u)*16))/1.55 var(--display); color:var(--fg); text-wrap:pretty}
+.acard .btns{flex-direction:column; margin:0; gap:8px}
+.acard .btns .btn{justify-content:center; width:100%; text-align:center}
+@media (max-width:1023px){
+  .actg{grid-template-columns:1fr; grid-template-areas:"ph" "tx" "card"; gap:20px}
+  .acard{grid-template-columns:1fr; gap:20px; padding:20px}
+  .acard dl{grid-template-columns:1fr; gap:0}
+  .acard dl > div{padding:12px 0; border-left:0; border-bottom:1px solid var(--ln)}
+  .acard dl > div:first-child{padding-top:0}
+}
+/* 소식 (slide 8): 구조 소식 · 구조 동물 소식 thumbnails 4:3 → 4:5, close to the tall photos the crew posts (the lead too,
+   in a narrower column); 언론 보도 ~ 공지사항 as a text board: one line each, smaller type, number · title · source */
+.story .pic{aspect-ratio:4/5}
+.story.lead{grid-template-columns:calc(var(--u)*420) minmax(0,1fr); align-items:center}
+.story.lead .pic{aspect-ratio:4/5}
+.column{columns:1; border-top:1px solid var(--fg)}
+.column a{grid-template-columns:calc(var(--u)*72) minmax(0,1fr) auto; align-items:baseline; gap:16px; padding:13px 4px}
+.column .no{grid-row:auto; padding-top:0; font:400 13px/1.4 var(--sans)}
+.column .tt{overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:500 15px/1.5 var(--display); letter-spacing:-.005em}
+.column .kick{font:400 12.5px/1.4 var(--sans); letter-spacing:0; color:var(--fg-3); white-space:nowrap; text-align:right}
+.column a:hover{background:rgba(11,110,120,.05)}
+@media (max-width:1023px){
+  .story.lead{grid-template-columns:1fr}
+  .column a{grid-template-columns:44px minmax(0,1fr); gap:2px 10px; padding:12px 0}
+  .column .no{grid-row:span 2; font-size:12px}
+  .column .tt{font-size:14.5px}
+  .column .kick{grid-column:2; text-align:left; font-size:12px}
+}
+/* 문의 · 제보 (slide 9): one large deep-teal section with a WeAct photo; 제보하기 is the brightest thing on the page */
+ /* r2 (주인 검토): the reference's build (owner-5, 유엄빠 '유기견 구조요청') in WeAct's colours — a dark band (deep
+   teal, near black) with a black-and-white field photo melting into it from the right, a key-teal band under it, and
+   across both a rounded photo card and a white box holding the words and 제보하기 (deep teal with mint, the strongest
+   button on the page) */
+.creport{position:relative; margin-top:calc(var(--u)*48); background:var(--key); overflow:hidden; isolation:isolate}
+.cr-band{position:absolute; left:0; right:0; top:0; height:calc(var(--u)*360); background:#031b1f; z-index:-1}
+.cr-band img{position:absolute; right:0; top:0; width:62%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05) brightness(.8);
+  -webkit-mask:linear-gradient(90deg, transparent 0, #000 55%); mask:linear-gradient(90deg, transparent 0, #000 55%)}
+.cr-in{display:grid; grid-template-columns:calc(var(--u)*340) minmax(0, calc(var(--u)*640)); grid-template-areas:"head head" "card box";
+  padding:calc(var(--u)*64) calc(var(--u)*64) calc(var(--u)*72)}
+.cr-head{grid-area:head; padding-bottom:calc(var(--u)*36); color:#fff}
+.creport .kick{display:flex; gap:10px; margin:0 0 calc(var(--u)*14); font:700 max(12px, calc(var(--u)*13))/1 var(--display); letter-spacing:.1em; color:rgba(255,255,255,.6)}
+.creport .kick span{font-weight:400}
+.cr-head h2{margin:0; font:900 max(38px, calc(var(--u)*56))/1.1 var(--display); letter-spacing:-.04em; color:#80d0c7}
+.cr-head p:not(.kick){margin:calc(var(--u)*14) 0 0; font-size:max(14.5px, calc(var(--u)*15.5)); color:rgba(255,255,255,.82)}
+.cr-card{grid-area:card; margin:0; border-radius:14px; overflow:hidden; aspect-ratio:1; box-shadow:0 24px 50px -24px rgba(0,0,0,.6); position:relative; z-index:1}
+.cr-card img{display:block; width:100%; height:100%; object-fit:cover}
+.cr-box{grid-area:box; margin-top:calc(var(--u)*72); padding:calc(var(--u)*40) calc(var(--u)*44) calc(var(--u)*42); background:#fff; color:var(--fg)}
+.cr-box .big{margin:0; font:700 max(18px, calc(var(--u)*21))/1.55 var(--display); letter-spacing:-.02em; text-wrap:pretty}
+.cr-box p:not(.big){margin:calc(var(--u)*14) 0 0; font-size:max(14.5px, calc(var(--u)*15)); line-height:1.75; color:var(--fg-2); text-wrap:pretty}
+.rbtn{display:inline-flex; align-items:center; gap:16px; margin-top:calc(var(--u)*28); min-height:58px; padding:0 22px 0 30px; background:#031b1f; color:#80d0c7;
+  font:800 max(17px, calc(var(--u)*18))/1 var(--display); letter-spacing:-.01em; text-decoration:none; box-shadow:0 12px 28px -12px rgba(3,27,31,.7); transition:background-color .16s, transform .16s}
+.rbtn i{flex:none; width:18px; height:18px; background:#80d0c7; -webkit-mask:var(--ic-go) center/18px no-repeat; mask:var(--ic-go) center/18px no-repeat}
+.rbtn:hover{background:var(--key); color:#fff; transform:translateY(-1px)} .rbtn:hover i{background:#fff}
+.creport + .sec{padding-top:calc(var(--u)*96)}
+/* 문의 (slide 10): a box per destination with its links inside; SNS as round icons apart */
+.cboxes{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*20)}
+.cbox{background:#fff; border:1px solid var(--ln); padding:calc(var(--u)*26) calc(var(--u)*28) calc(var(--u)*14)}
+.cb-h{display:flex; align-items:center; gap:14px; padding-bottom:calc(var(--u)*18)}
+.cb-h .ic{display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%}
+.cb-h .ic svg{width:22px; height:22px}
+.cb-h .ic.k{background:#fee500; color:#191600}
+.cb-h .ic.m{background:var(--key-2); color:var(--key)}
+.cb-h h3{margin:0; font:800 max(18px, calc(var(--u)*19))/1.3 var(--display); letter-spacing:-.02em}
+.cb-h p{margin:3px 0 0; font-size:13.5px; color:var(--fg-2)}
+.cgo{display:flex; align-items:center; gap:12px; padding:14px 0; border-top:1px solid var(--ln); color:inherit; text-decoration:none}
+.cgo span{flex:1; min-width:0}
+.cgo b{display:block; font:700 max(15.5px, calc(var(--u)*16))/1.4 var(--display)}
+.cgo small{display:block; margin-top:2px; font-size:13px; color:var(--fg-2)}
+.cgo i{flex:none; width:16px; height:16px; border-radius:0; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; transition:translate .2s var(--ease)}
+.cgo:hover b{color:var(--key)} .cgo:hover i{translate:3px 0}
+.csns{display:flex; align-items:center; gap:calc(var(--u)*24); margin-top:calc(var(--u)*28); padding-top:calc(var(--u)*22); border-top:1px solid var(--ln)}
+.csns .lab{margin:0; font:800 12.5px/1 var(--display); letter-spacing:.12em; color:var(--fg-3)}
+.csns ul{display:flex; flex-wrap:wrap; gap:10px 28px; margin:0; padding:0; list-style:none}
+.csns a{display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none}
+.csns .ic{display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--teal-900); color:#fff; transition:background-color .16s}
+.csns .ic svg{width:19px; height:19px}
+.csns b{display:block; font:700 14px/1.3 var(--display)}
+.csns small{display:block; font-size:12.5px; color:var(--fg-2)}
+.csns a:hover .ic{background:var(--key)}
+/* FAQ (slide 11): grouped by label — the label at the left, its questions in the accordion */
+.fq-g{display:grid; grid-template-columns:calc(var(--u)*200) minmax(0,1fr); gap:calc(var(--u)*32); padding:calc(var(--u)*28) 0; border-top:1px solid var(--ln)}
+.fq-g:first-child{border-top:0; padding-top:0}
+.fq-h{position:sticky; top:calc(var(--u)*100); align-self:start; display:flex; align-items:baseline; gap:8px; margin:0; font:800 max(19px, calc(var(--u)*21))/1.3 var(--display); letter-spacing:-.02em; color:var(--key)}
+.fq-h span{font:400 13px/1 var(--sans); color:var(--fg-3)}
+.fq .faq summary{padding:calc(var(--u)*14) 0}
+.fq .faq .a{padding-left:0}
+@media (max-width:1023px){
+  .cr-band{height:260px}
+  .cr-band img{width:100%; -webkit-mask:linear-gradient(90deg, transparent 0, #000 70%); mask:linear-gradient(90deg, transparent 0, #000 70%); opacity:.5}
+  .cr-in{grid-template-columns:1fr; grid-template-areas:"head" "card" "box"; padding:34px 20px 28px}
+  .cr-head{padding-bottom:22px}
+  .cr-card{width:72%; aspect-ratio:4/3}
+  .cr-box{margin:-36px 0 0 auto; width:92%; padding:26px 22px 24px; position:relative; z-index:2}
+  .rbtn{width:100%; justify-content:space-between}
+  .creport{margin-top:32px}
+  .creport + .sec{padding-top:56px}
+  .cboxes{grid-template-columns:1fr; gap:12px}
+  .cbox{padding:20px 18px 6px}
+  .csns{flex-direction:column; align-items:flex-start; gap:14px}
+  .csns ul{flex-direction:column; gap:12px}
+  .fq-g{grid-template-columns:1fr; gap:8px; padding:22px 0}
+  .fq-h{position:static}
 }

@@ -148,6 +148,33 @@
     next.addEventListener('click', () => go(cur + 1));
     let sraf = 0;
     track.addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(() => { sraf = 0; mark(); }); }, { passive: true });
+    // 12-10 ('페이지네이션으로만 조작이 가능한데, 사진 쪽을 터치 스크롤(드래그)로도 넘기기'): a finger already scrolls the
+    // strip; a mouse now drags it too. Snapping waits while it drags, then it settles on the nearest card. A drag that
+    // moved is not a click on the card under it.
+    let dx = null, moved = false;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dx = { x: e.clientX, l: track.scrollLeft }; moved = false;
+    });
+    addEventListener('pointermove', e => {
+      if (!dx) return;
+      const d = e.clientX - dx.x;
+      if (!moved && Math.abs(d) < 5) return;
+      if (!moved) { moved = true; track.classList.add('drag'); }
+      track.scrollLeft = dx.l - d;
+    });
+    addEventListener('pointerup', () => {
+      if (!dx) return;
+      const was = moved; dx = null;
+      if (!was) return;
+      const card = track.querySelector('li');
+      const step = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : pageW;
+      const left = Math.round(track.scrollLeft / step) * step;
+      track.classList.remove('drag');
+      track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
     addEventListener('resize', size);
     size();
     // the photos past the first screen sit off to the side, where a lazy image may never be asked for: once the strip

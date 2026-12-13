@@ -38,6 +38,13 @@
   --day:var(--snow); --day-2:#e9efee; --day-3:var(--teal-100); --umber:var(--teal-900);
   --panel:rgba(4,30,34,.96); --tip:rgba(4,30,34,.92);
   --ease:cubic-bezier(.2,.7,.2,1);
+  /* 12-10 ('이전 아이콘이 더 예뻐서, 페이지네이션 제외 통일'): the one arrow every link-to-more uses (the 현장의 기록 cards'
+     구조 소식 보기 arrow). r2 (주인 검토, '동그라미 없이'): on the subpages it stands alone, 16 px, key colour, as a mask
+     (background:var(--key); mask:var(--ic-go)) centred on the text; only the home's dark film cards keep their mint circle.
+     The thin chevron is the slide pagers' only */
+  --ic-go:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4.5 12 8l-3.5 3.5' fill='none' stroke='%23031b1f' stroke-width='1.6'/%3E%3C/svg%3E");
+  --ic-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
+  --go-mint:#80d0c7;
   --display:"LINE Seed Sans","NanumSquare Neo","Pretendard",system-ui,sans-serif;   /* headings, names, numbers */
   --sans:"LINE Seed Sans","NanumSquare Neo","Pretendard",system-ui,sans-serif;      /* body */
   --italic:"LINE Seed Sans","NanumSquare Neo",system-ui,sans-serif;   /* the English second voice: upright, quieter in colour */
@@ -157,6 +164,16 @@ kbd{font:400 max(11px, calc(var(--u)*11))/1 var(--sans); border:1px solid var(--
 .card .sub.k{font:400 max(12.5px, calc(var(--u)*12.5))/1.45 var(--sans); font-style:normal}
 .cards.two{grid-template-columns:repeat(2, minmax(0,1fr))}
 .cards.two .nm{font-size:max(16px, calc(var(--u)*16))}
+/* 12-10: 입양 가능 / 입양 준비 중 on the photo's top left, the same on the home strip and the 입양 page ('메인과 동일하게
+   이미지 위에, 디자인 통일'); 12 px, not a share of the card ('12px 정도, 좌우 padding 2px씩 줄이기') */
+.stb{position:absolute; left:8px; top:8px; z-index:1; display:inline-flex; align-items:center; gap:4px; padding:4px 3px 5px 4px;
+  background:rgba(255,255,255,.82); color:#0f6b40; font:700 11px/1 var(--display); letter-spacing:0; white-space:nowrap}
+/* r2 (주인 검토): 11 px; even padding on all four sides (the top and sides came down to the old bottom); a smaller, more
+   saturated dot; dot and words centred on the cap height (text-box trims the line box to cap · alphabetic, so flex centres
+   the letters themselves, not the font's ascent and descent); a slightly see-through ground */
+.stb > span{display:block; text-box:trim-both cap alphabetic}
+.stb::before{content:""; flex:none; width:5px; height:5px; border-radius:50%; background:#00b259; translate:0 .9px}   /* Hangul sits a little below the baseline: the dot follows the letters' own middle */
+.stb.wait{color:#8a4f0f} .stb.wait::before{background:#f08c00}
 .tag{position:absolute; right:0; bottom:0; padding:3px 7px 2px; background:rgba(12,10,9,.82); color:var(--lamp);
   font-size:max(11px, calc(var(--u)*11)); letter-spacing:.1em; text-transform:uppercase; line-height:1.4}
 .play{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none}
@@ -225,7 +242,7 @@ kbd{font:400 max(11px, calc(var(--u)*11))/1 var(--sans); border:1px solid var(--
 .sh .n{font-size:max(12px, calc(var(--u)*12)); letter-spacing:.14em; color:var(--fg-3); font-variant-numeric:tabular-nums; flex:none}
 .sh h2{margin:0; font:600 max(21px, calc(var(--u)*24))/1.2 var(--display); letter-spacing:-.01em; flex:none}
 .sh h2 em{font:italic 400 .8em/1 var(--italic); color:var(--fg-2); margin-left:10px; font-size:.8em}
-.sh i{flex:1; height:1px; background:var(--ln); align-self:center}
+.sh i{flex:1; height:0; visibility:hidden}   /* 12-10 ('타이틀 옆 라인은 없어도 될 것 같아요, 전체 서브 페이지 통일'): the line is gone; the space still pushes .c to the right */
 .sh .c{font-size:max(12px, calc(var(--u)*12)); letter-spacing:.12em; text-transform:uppercase; color:var(--fg-2); font-variant-numeric:tabular-nums; flex:none}
 .read{display:grid; grid-template-columns:minmax(0,1fr) var(--rc); gap:calc(var(--u)*72); align-items:start}
 .prose{max-width:calc(var(--u)*660)}
@@ -312,8 +329,9 @@ html[lang="en"] .years li .e span{white-space:normal}   /* an English event is a
 
 /* ---------- logos ---------- */
 .logos{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); border-top:1px solid var(--ln); border-left:1px solid var(--ln)}
-.logos div{aspect-ratio:2/1; display:grid; place-items:center; border-right:1px solid var(--ln); border-bottom:1px solid var(--ln); padding:12%; background:var(--paper)}
-.logos img{max-height:100%; width:auto; filter:grayscale(1) contrast(1.05); opacity:.82; transition:filter .3s, opacity .3s; mix-blend-mode:multiply}
+/* 12-10 ('박스 크기가 통일되면'): every box the same 2:1, the logo contained in the same inner area whatever its own shape */
+.logos div{position:relative; aspect-ratio:2/1; border-right:1px solid var(--ln); border-bottom:1px solid var(--ln); background:var(--paper); overflow:hidden}
+.logos img{position:absolute; left:8%; top:8%; width:84%; height:84%; object-fit:contain; filter:grayscale(1) contrast(1.05); opacity:.82; transition:filter .3s, opacity .3s; mix-blend-mode:multiply}
 .logos div:hover img{filter:none; opacity:1}
 
 /* ---------- the dawn band + home footer ---------- */

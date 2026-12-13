@@ -171,12 +171,16 @@
   // ---------- adoption filters ----------
   const grid = $('[data-filter-grid]');
   if (grid) {
-    const state = { size: 'all', sex: 'all' };
+    // 12-10: a name search (data-find) narrows the lists with the size and sex filters ('검색 기능 추가')
+    const state = { size: 'all', sex: 'all', age: 'all', q: '' };
+    const norm = v => (v || '').toLowerCase().replace(/\s+/g, '');
     const apply = () => {
       $$('[data-panel]').forEach(panel => {
         let n = 0;
         $$('.card', panel).forEach(c => {
-          const ok = (state.size === 'all' || c.dataset.size === state.size) && (state.sex === 'all' || c.dataset.sex === state.sex);
+          const ok = (state.size === 'all' || c.dataset.size === state.size) && (state.sex === 'all' || c.dataset.sex === state.sex)
+            && (state.age === 'all' || c.dataset.age === state.age)
+            && (!state.q || norm(c.dataset.name).includes(state.q));
           c.closest('li').hidden = !ok; n += ok;
         });
         const em = $('.none', panel); em && (em.hidden = n > 0);
@@ -186,6 +190,14 @@
       const k = ch.dataset.k; state[k] = ch.dataset.v;
       $$(`.chip[data-k="${k}"]`).forEach(c => c.setAttribute('aria-pressed', c === ch));
       apply();
+    }));
+    const find = $('[data-find]');
+    find && find.addEventListener('input', () => { state.q = norm(find.value); apply(); });
+    // 12-10 r2: 정렬 — the lists come newest first (the board's order); 오래 기다린 순 turns each list round
+    const lists = $$('[data-filter-grid]').map(ul => [ul, [...ul.children]]);
+    $$('.srt[data-sort]').forEach(bt => bt.addEventListener('click', () => {
+      $$('.srt[data-sort]').forEach(x => x.setAttribute('aria-pressed', x === bt));
+      lists.forEach(([ul, lis]) => ul.append(...(bt.dataset.sort === 'old' ? [...lis].reverse() : lis)));
     }));
   }
 
