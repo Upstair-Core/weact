@@ -317,7 +317,7 @@
 .srt[aria-pressed="true"]::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor}
 .fl{flex:none; font:800 12.5px/1 var(--display); letter-spacing:.02em; color:var(--fg)}
 .fo{display:flex; flex-wrap:wrap; gap:4px}
-.chip.opt{display:inline-flex; align-items:center; gap:5px; padding:6px 10px 5px; border:1px solid transparent; background:none; font-size:13.5px; color:var(--fg-2); letter-spacing:0}
+.chip.opt{display:inline-flex; align-items:center; gap:5px; padding:5px 10px 6px; border:1px solid transparent; background:none; font-size:13.5px; line-height:18px; color:var(--fg-2); letter-spacing:0}
 .chip.opt:hover{border-color:var(--ln-2); color:var(--fg)}
 .chip.opt[aria-pressed="true"]{background:#fff; border-color:var(--key); color:var(--key); font-weight:800}
 .chip.opt[aria-pressed="true"]::before{content:""; width:9px; height:5px; margin-top:-3px; border:solid currentColor; border-width:0 0 1.6px 1.6px; rotate:-45deg}
@@ -363,7 +363,7 @@
   .pblk{padding:26px 22px 24px}
   .pblk h3{font-size:24px}
   .fo{gap:2px}
-  .chip.opt{padding:7px 6px 6px; font-size:13px}
+  .chip.opt{padding:5px 6px 7px; font-size:13px}
 }
 /* 참여 (slide 7; r2 주인 검토 'PC에서도 오른쪽에 떠 있지 말고 모바일처럼 아래에'): photo | words, then the card of facts and
    buttons across the column under them, never following the scroll. The facts stand side by side, the buttons at the end */
