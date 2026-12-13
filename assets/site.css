@@ -45,6 +45,7 @@
   --ic-go:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4.5 12 8l-3.5 3.5' fill='none' stroke='%23031b1f' stroke-width='1.6'/%3E%3C/svg%3E");
   --ic-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
   --go-mint:#80d0c7;
+  --go-ink:#5b7578;   /* 12-10 r3: circle-less arrows = key-family grey with a little green (the day --fg-3 laid on white; 4.9:1 on #fff, 4.4:1 on --mist); arrows in dark buttons use currentColor */
   --display:"LINE Seed Sans","NanumSquare Neo","Pretendard",system-ui,sans-serif;   /* headings, names, numbers */
   --sans:"LINE Seed Sans","NanumSquare Neo","Pretendard",system-ui,sans-serif;      /* body */
   --italic:"LINE Seed Sans","NanumSquare Neo",system-ui,sans-serif;   /* the English second voice: upright, quieter in colour */

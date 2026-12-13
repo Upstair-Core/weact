@@ -143,7 +143,7 @@
 .rows .row + .row{border-top:1px solid var(--ln)}
 .rows .row b{display:block; font:700 max(15.5px, calc(var(--u)*16))/1.4 var(--display); letter-spacing:-.015em}
 .rows .row small{display:block; margin-top:2px; font-size:13px; line-height:1.5; color:var(--fg-2)}
-.rows .row i{flex:none; width:16px; height:16px; border-radius:0; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; justify-self:end; transition:translate .2s var(--ease)}   /* 12-10 r2: the one arrow, no circle */
+.rows .row i{flex:none; width:16px; height:16px; border-radius:0; background:var(--go-ink); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; justify-self:end; transition:translate .2s var(--ease)}   /* 12-10 r2: the one arrow, no circle */
 .rows .row:hover b{color:var(--key)} .rows .row:hover i{translate:3px 0}
 
 /* ================= 소식: a magazine ================= */
@@ -329,22 +329,21 @@
 .pblk h3{margin:0 0 calc(var(--u)*16); font:800 max(24px, calc(var(--u)*30))/1.25 var(--display); letter-spacing:-.035em; color:var(--fg)}
 .pblk .pl{margin:0; font:600 max(16px, calc(var(--u)*17))/1.6 var(--display); color:var(--fg); text-wrap:pretty}
 .pblk .ps{margin:calc(var(--u)*12) 0 0; font-size:max(14.5px, calc(var(--u)*15)); line-height:1.65; color:var(--fg-2); text-wrap:pretty}
-.pblk .pb{display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:calc(var(--u)*28)}
+.pblk .pb{display:flex; flex-direction:column; gap:8px; padding-top:calc(var(--u)*28)}   /* 12-10 r3: right under the text, not pinned to the card's foot */
 .pblk .pb .btn{justify-content:center; text-align:center}
 .pblk .pgo{margin:calc(var(--u)*14) 0 calc(var(--u)*22)}
+.pblk .golink{font:400 max(14.5px, calc(var(--u)*15))/1.5 var(--sans)}   /* 12-10 r3: as light as .ps, still the key colour of a link */
 .golink{display:inline-flex; align-items:center; gap:8px; font:700 15px/1.3 var(--display); color:var(--key); text-decoration:none}
-.golink::after{content:""; flex:none; width:16px; height:16px; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; transition:translate .2s var(--ease)}
+.golink::after{content:""; flex:none; width:16px; height:16px; background:var(--go-ink); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; transition:translate .2s var(--ease)}
 .golink:hover::after{translate:3px 0}
 .pblk .faq summary{padding:calc(var(--u)*13) 0}
-.pblk .faq summary .q{font:600 max(14.5px, calc(var(--u)*15))/1.5 var(--display)}
+.pblk .faq summary .q{font:400 max(14.5px, calc(var(--u)*15))/1.6 var(--sans)}   /* 12-10 r3: same weight and size as .ps */
 .pblk .faq .a{padding:0 0 14px; font-size:14px}
-.pblk.dark{background:var(--teal-900); border-color:var(--teal-900); border-top-color:#80d0c7; color:#fff}
-.pblk.dark h3,.pblk.dark .pl{color:#fff}
-.pblk.dark dl{margin:calc(var(--u)*28) 0 0}
-.pblk.dark dl > div{padding:calc(var(--u)*14) 0; border-top:1px solid rgba(255,255,255,.16)}
-.pblk.dark dt{font:700 12.5px/1.3 var(--display); letter-spacing:.04em; color:#80d0c7}
-.pblk.dark dd{margin:6px 0 0; font:700 max(16px, calc(var(--u)*17))/1.45 var(--display)}
-.pblk.dark dd a{color:#fff; text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(255,255,255,.4)}
+.pblk.pinfo dl{margin:calc(var(--u)*28) 0 0}   /* 12-10 r3: the third card is the same white card as the other two */
+.pblk.pinfo dl > div{padding:calc(var(--u)*14) 0; border-top:1px solid var(--ln)}
+.pblk.pinfo dt{font:700 12.5px/1.3 var(--display); letter-spacing:.04em; color:var(--key)}
+.pblk.pinfo dd{margin:6px 0 0; font:600 max(16px, calc(var(--u)*17))/1.45 var(--display); color:var(--fg)}
+.pblk.pinfo dd a{color:var(--fg); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--ln-2)}
 @media (max-width:1023px){
   /* slide 6: more air between 입양 and the numbers; the four lists as a 2 × 2 grid, nothing to swipe */
   .ptitle:has(.tally){gap:36px}
@@ -358,8 +357,8 @@
   .ffind{flex:none}
   .sortbar{justify-content:flex-start}
   .fgrp{align-items:flex-start}
-  .fgrp{gap:8px}
-  .fl{width:40px; padding-top:6px; font-size:12px; line-height:1.3}
+  .fgrp{flex-direction:column; gap:4px}   /* 12-10 r3: label over its options so '종류와 크기' stays on one line */
+  .fl{width:auto; padding-top:0; font-size:12px; line-height:1.3; white-space:nowrap}
   .ptri{grid-template-columns:1fr; gap:14px}
   .pblk{padding:26px 22px 24px}
   .pblk h3{font-size:24px}
@@ -405,29 +404,28 @@
   .column .kick{grid-column:2; text-align:left; font-size:12px}
 }
 /* 문의 · 제보 (slide 9): one large deep-teal section with a WeAct photo; 제보하기 is the brightest thing on the page */
- /* r2 (주인 검토): the reference's build (owner-5, 유엄빠 '유기견 구조요청') in WeAct's colours — a dark band (deep
-   teal, near black) with a black-and-white field photo melting into it from the right, a key-teal band under it, and
-   across both a rounded photo card and a white box holding the words and 제보하기 (deep teal with mint, the strongest
-   button on the page) */
-.creport{position:relative; margin-top:calc(var(--u)*48); background:var(--key); overflow:hidden; isolation:isolate}
-.cr-band{position:absolute; left:0; right:0; top:0; height:calc(var(--u)*360); background:#031b1f; z-index:-1}
-.cr-band img{position:absolute; right:0; top:0; width:62%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05) brightness(.8);
-  -webkit-mask:linear-gradient(90deg, transparent 0, #000 55%); mask:linear-gradient(90deg, transparent 0, #000 55%)}
-.cr-in{display:grid; grid-template-columns:calc(var(--u)*340) minmax(0, calc(var(--u)*640)); grid-template-areas:"head head" "card box";
-  padding:calc(var(--u)*64) calc(var(--u)*64) calc(var(--u)*72)}
-.cr-head{grid-area:head; padding-bottom:calc(var(--u)*36); color:#fff}
-.creport .kick{display:flex; gap:10px; margin:0 0 calc(var(--u)*14); font:700 max(12px, calc(var(--u)*13))/1 var(--display); letter-spacing:.1em; color:rgba(255,255,255,.6)}
+ /* r3 (주인 검토 '구성은 따라 하지 말고 분위기만'): one large area, a black-and-white field photo under a deep-teal gradient,
+   the title in mint with its line; a white card rises over the area's bottom edge with the words and 제보하기. PC: title
+   at the left top, the card at the right, half on the photo and half on the page. Phone: title, then the card a little
+   over the photo's foot */
+.creport{position:relative; margin-top:calc(var(--u)*48)}
+.cr-hero{position:relative; isolation:isolate; overflow:hidden; min-height:calc(var(--u)*460); padding:calc(var(--u)*84) calc(var(--u)*64) calc(var(--u)*200); background:#031b1f; color:#fff}
+.cr-hero img{position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:60% 40%; filter:grayscale(1) contrast(1.05) brightness(.85)}
+.cr-hero::after{content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg, #031b1f 0%, rgba(3,27,31,.9) 28%, rgba(6,46,51,.55) 62%, rgba(6,46,51,.35) 100%),
+             linear-gradient(0deg, rgba(3,27,31,.7) 0%, rgba(3,27,31,0) 50%)}
+.cr-head{max-width:calc(var(--u)*480)}
+.creport .kick{display:flex; gap:10px; margin:0 0 calc(var(--u)*16); font:700 max(12px, calc(var(--u)*13))/1 var(--display); letter-spacing:.1em; color:rgba(255,255,255,.6)}
 .creport .kick span{font-weight:400}
-.cr-head h2{margin:0; font:900 max(38px, calc(var(--u)*56))/1.1 var(--display); letter-spacing:-.04em; color:#80d0c7}
-.cr-head p:not(.kick){margin:calc(var(--u)*14) 0 0; font-size:max(14.5px, calc(var(--u)*15.5)); color:rgba(255,255,255,.82)}
-.cr-card{grid-area:card; margin:0; border-radius:14px; overflow:hidden; aspect-ratio:1; box-shadow:0 24px 50px -24px rgba(0,0,0,.6); position:relative; z-index:1}
-.cr-card img{display:block; width:100%; height:100%; object-fit:cover}
-.cr-box{grid-area:box; margin-top:calc(var(--u)*72); padding:calc(var(--u)*40) calc(var(--u)*44) calc(var(--u)*42); background:#fff; color:var(--fg)}
+.cr-head h2{margin:0; font:900 max(40px, calc(var(--u)*64))/1.1 var(--display); letter-spacing:-.04em; color:#80d0c7}
+.cr-head p:not(.kick){margin:calc(var(--u)*16) 0 0; font-size:max(15px, calc(var(--u)*16.5)); color:rgba(255,255,255,.85)}
+.cr-box{position:relative; z-index:1; width:min(100%, calc(var(--u)*660)); margin:calc(var(--u)*-150) calc(var(--u)*64) 0 auto; padding:calc(var(--u)*44) calc(var(--u)*48) calc(var(--u)*46);
+  background:#fff; color:var(--fg); box-shadow:0 34px 64px -34px rgba(3,27,31,.5)}
 .cr-box .big{margin:0; font:700 max(18px, calc(var(--u)*21))/1.55 var(--display); letter-spacing:-.02em; text-wrap:pretty}
 .cr-box p:not(.big){margin:calc(var(--u)*14) 0 0; font-size:max(14.5px, calc(var(--u)*15)); line-height:1.75; color:var(--fg-2); text-wrap:pretty}
 .rbtn{display:inline-flex; align-items:center; gap:16px; margin-top:calc(var(--u)*28); min-height:58px; padding:0 22px 0 30px; background:#031b1f; color:#80d0c7;
   font:800 max(17px, calc(var(--u)*18))/1 var(--display); letter-spacing:-.01em; text-decoration:none; box-shadow:0 12px 28px -12px rgba(3,27,31,.7); transition:background-color .16s, transform .16s}
-.rbtn i{flex:none; width:18px; height:18px; background:#80d0c7; -webkit-mask:var(--ic-go) center/18px no-repeat; mask:var(--ic-go) center/18px no-repeat}
+.rbtn i{flex:none; width:18px; height:18px; background:currentColor; -webkit-mask:var(--ic-go) center/18px no-repeat; mask:var(--ic-go) center/18px no-repeat}
 .rbtn:hover{background:var(--key); color:#fff; transform:translateY(-1px)} .rbtn:hover i{background:#fff}
 .creport + .sec{padding-top:calc(var(--u)*96)}
 /* 문의 (slide 10): a box per destination with its links inside; SNS as round icons apart */
@@ -444,7 +442,7 @@
 .cgo span{flex:1; min-width:0}
 .cgo b{display:block; font:700 max(15.5px, calc(var(--u)*16))/1.4 var(--display)}
 .cgo small{display:block; margin-top:2px; font-size:13px; color:var(--fg-2)}
-.cgo i{flex:none; width:16px; height:16px; border-radius:0; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; transition:translate .2s var(--ease)}
+.cgo i{flex:none; width:16px; height:16px; border-radius:0; background:var(--go-ink); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat; transition:translate .2s var(--ease)}
 .cgo:hover b{color:var(--key)} .cgo:hover i{translate:3px 0}
 .csns{display:flex; align-items:center; gap:calc(var(--u)*24); margin-top:calc(var(--u)*28); padding-top:calc(var(--u)*22); border-top:1px solid var(--ln)}
 .csns .lab{margin:0; font:800 12.5px/1 var(--display); letter-spacing:.12em; color:var(--fg-3)}
@@ -463,12 +461,10 @@
 .fq .faq summary{padding:calc(var(--u)*14) 0}
 .fq .faq .a{padding-left:0}
 @media (max-width:1023px){
-  .cr-band{height:260px}
-  .cr-band img{width:100%; -webkit-mask:linear-gradient(90deg, transparent 0, #000 70%); mask:linear-gradient(90deg, transparent 0, #000 70%); opacity:.5}
-  .cr-in{grid-template-columns:1fr; grid-template-areas:"head" "card" "box"; padding:34px 20px 28px}
-  .cr-head{padding-bottom:22px}
-  .cr-card{width:72%; aspect-ratio:4/3}
-  .cr-box{margin:-36px 0 0 auto; width:92%; padding:26px 22px 24px; position:relative; z-index:2}
+  .cr-hero{min-height:0; padding:52px 22px 124px}
+  .cr-hero img{object-position:62% 50%}
+  .cr-hero::after{background:linear-gradient(180deg, rgba(3,27,31,.92) 0%, rgba(3,27,31,.7) 50%, rgba(6,46,51,.5) 100%)}
+  .cr-box{width:auto; margin:-64px 14px 0; padding:28px 22px 24px}
   .rbtn{width:100%; justify-content:space-between}
   .creport{margin-top:32px}
   .creport + .sec{padding-top:56px}

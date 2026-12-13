@@ -121,7 +121,7 @@
 .c-wait h3 span{white-space:nowrap}   /* the count never stands alone on a line */
 .c-wait h3 b{margin-left:.3em; font-weight:800; color:var(--key); font-variant-numeric:tabular-nums}
 .c-wait .btn.line{flex:none; gap:12px; white-space:nowrap}
-.c-wait .btn.line i{flex:none; width:16px; height:16px; border-radius:0; background:var(--key); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat}   /* 12-10 r2: the one arrow, no circle */
+.c-wait .btn.line i{flex:none; width:16px; height:16px; border-radius:0; background:var(--go-ink); -webkit-mask:var(--ic-go) center/16px no-repeat; mask:var(--ic-go) center/16px no-repeat}   /* 12-10 r2: the one arrow, no circle */
 /* 2026-12-01: twenty in a strip that slides (c.js) — five to a screen here, four on a tablet, pages of 2 × 2 on a phone.
    Each card is a snap point; the arrows and the dots move a whole screen. The HTML holds the phone's pages (ul.pg); wider
    screens set them aside (display:contents) so the cards stand in one row. Under it the arrows and a dot per screen,
